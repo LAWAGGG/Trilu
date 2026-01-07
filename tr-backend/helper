@@ -1,0 +1,13 @@
+
+ $val = Validator::make($request->all(), []);
+
+        if($val->fails()){
+            return response()->json([
+                "message"=>"invalid field",
+                "errors"=>$val->errors()
+            ],422);
+        }
+
+         return response()->json([
+                "message"=>""
+            ]);
